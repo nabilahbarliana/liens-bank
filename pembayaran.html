@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayar Tagihan - Lien's Bank</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app-container">
+        <section id="main-view" class="view-section active">
+            <div class="dashboard-layout">
+                
+                <!-- 1. SIDEBAR NAVIGATION -->
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <div class="logo-icon-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/><path d="M20 10c0-1.7-1.3-3-3-3s-3 1.3-3 3c0 1.7 1.3 3 3 3s3-1.3 3-3Z"/><path d="M12 14c0-1.7-1.3-3-3-3S6 12.3 6 14c0 1.7 1.3 3 3 3s3-1.3 3-3Z"/><path d="M3 18h18"/><path d="M12 6V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v3"/></svg>
+                        </div>
+                        <span class="brand-text">Lien's <span class="accent">Bank</span></span>
+                    </div>
+
+                    <nav class="sidebar-nav">
+                        <a href="dashboard.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="transfer.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                            <span>Transfer</span>
+                        </a>
+                        <a href="pembayaran.html" class="nav-item active">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="5" rx="2"/><path d="M2 10h20"/><path d="M6 14h.01"/><path d="M10 14h.01"/></svg>
+                            <span>Bayar Tagihan</span>
+                        </a>
+                        <a href="topup.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4Z"/></svg>
+                            <span>Top Up E-Wallet</span>
+                        </a>
+                        <a href="mutasi.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            <span>Mutasi Rekening</span>
+                        </a>
+                    </nav>
+
+                    <div class="sidebar-footer">
+                        <a href="#" onclick="doLogout()" class="btn btn-logout btn-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                            <span>Sign Out</span>
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- 2. MAIN LAYOUT CONTAINER -->
+                <main class="main-content">
+                    
+                    <!-- Top header -->
+                    <header class="topbar">
+                        <div class="welcome-msg">
+                            <h2>Pembayaran Tagihan</h2>
+                            <p>Bayar tagihan utilitas bulanan Anda langsung tanpa antre.</p>
+                        </div>
+                        <div class="user-profile">
+                            <div class="user-avatar" id="user-avatar-initials">?</div>
+                            <div class="user-info">
+                                <h4 id="user-fullname-sub">Nama Lengkap</h4>
+                                <p id="user-account-number">Acc: LIEN-2026-0001</p>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- TAB CONTENT PANELS -->
+                    <div class="tab-panels-container">
+                        
+                        <!-- Lock Overlay -->
+                        <div id="pembayaran-lock-overlay" class="lock-overlay" style="display: none;">
+                            <div class="lock-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <h3>Fitur Pembayaran Terkunci</h3>
+                                <p>Silakan melakukan top up saldo rekening utama Anda terlebih dahulu di Dashboard. Minimal saldo awal untuk bertransaksi adalah Rp 50.000.</p>
+                                <a href="dashboard.html" class="btn btn-primary">Kembali ke Dashboard &amp; Top Up</a>
+                            </div>
+                        </div>
+
+                        <div class="form-container-card" id="pembayaran-form-card">
+                            <div class="form-header">
+                                <h2>Pilih Kategori Tagihan</h2>
+                                <p>Silakan tentukan utilitas yang ingin Anda bayar.</p>
+                            </div>
+
+                            <!-- PURE CSS TAB CONTROLLERS -->
+                            <input type="radio" id="pay-pln" name="pay-tab-group" class="payment-radio-toggle" checked>
+                            <input type="radio" id="pay-pdam" name="pay-tab-group" class="payment-radio-toggle">
+                            <input type="radio" id="pay-bpjs" name="pay-tab-group" class="payment-radio-toggle">
+                            <input type="radio" id="pay-internet" name="pay-tab-group" class="payment-radio-toggle">
+
+                            <div class="payment-categories-grid">
+                                <label for="pay-pln" class="pay-cat-btn cat-label-pln">
+                                    <div class="cat-icon bg-yellow">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                    </div>
+                                    <span>PLN (Listrik)</span>
+                                </label>
+                                <label for="pay-pdam" class="pay-cat-btn cat-label-pdam">
+                                    <div class="cat-icon bg-blue">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
+                                    </div>
+                                    <span>PDAM (Air)</span>
+                                </label>
+                                <label for="pay-bpjs" class="pay-cat-btn cat-label-bpjs">
+                                    <div class="cat-icon bg-green">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                    </div>
+                                    <span>BPJS Kesehatan</span>
+                                </label>
+                                <label for="pay-internet" class="pay-cat-btn cat-label-internet">
+                                    <div class="cat-icon bg-purple">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 18 0"/><path d="M6 12a6 6 0 0 1 10 0"/><path d="M10 12a2 2 0 0 1 2 0"/><circle cx="12" cy="12" r="1"/></svg>
+                                    </div>
+                                    <span>Internet & TV</span>
+                                </label>
+                            </div>
+
+                            <!-- PLN Form Panel -->
+                            <div class="payment-form-panel form-pln">
+                                <input type="checkbox" id="check-pln" class="bill-result-checkbox">
+                                
+                                <div class="form-group">
+                                    <label for="bill-pln-id">Nomor Meter / ID Pelanggan PLN</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="bill-pln-id" placeholder="Contoh ID: 5382029192" required>
+                                    </div>
+                                </div>
+
+                                <label for="check-pln" class="btn btn-primary inquiry-trigger-btn">Periksa Tagihan</label>
+                                
+                                <div class="bill-result-card">
+                                    <div class="result-header">
+                                        <span class="badge">Detail Tagihan</span>
+                                        <h4>Listrik PLN Pascabayar</h4>
+                                    </div>
+                                    <div class="result-details">
+                                        <div class="res-row"><span class="lbl">ID Pelanggan</span><span class="val">5382029192</span></div>
+                                        <div class="res-row"><span class="lbl">Nama Pelanggan</span><span class="val">KUSUMA WARDHANA</span></div>
+                                        <div class="res-row"><span class="lbl">Periode Tagihan</span><span class="val">Juni 2026</span></div>
+                                        <div class="res-row"><span class="lbl">Jumlah Tagihan</span><span class="val">Rp 385.000</span></div>
+                                        <div class="res-row"><span class="lbl">Biaya Admin</span><span class="val">Rp 3.000</span></div>
+                                        <hr class="summary-divider">
+                                        <div class="res-row total"><span class="lbl">Total Pembayaran</span><span class="val">Rp 388.000</span></div>
+                                    </div>
+                                    <div class="action-buttons-flex">
+                                        <label for="check-pln" class="btn btn-secondary">Batal</label>
+                                        <button type="button" onclick="payBill('Listrik PLN', 385000, 3000, 'bill-pln-id')" class="btn btn-primary">Konfirmasi &amp; Bayar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PDAM Form Panel -->
+                            <div class="payment-form-panel form-pdam">
+                                <input type="checkbox" id="check-pdam" class="bill-result-checkbox">
+
+                                <div class="form-group">
+                                    <label for="bill-pdam-id">Nomor Pelanggan PDAM</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="bill-pdam-id" placeholder="Contoh ID: 90281920" required>
+                                    </div>
+                                </div>
+
+                                <label for="check-pdam" class="btn btn-primary inquiry-trigger-btn">Periksa Tagihan</label>
+                                
+                                <div class="bill-result-card">
+                                    <div class="result-header">
+                                        <span class="badge">Detail Tagihan</span>
+                                        <h4>PDAM Air Bersih</h4>
+                                    </div>
+                                    <div class="result-details">
+                                        <div class="res-row"><span class="lbl">ID Pelanggan</span><span class="val">90281920</span></div>
+                                        <div class="res-row"><span class="lbl">Nama Pelanggan</span><span class="val">SITI AMINAH</span></div>
+                                        <div class="res-row"><span class="lbl">Periode Tagihan</span><span class="val">Juni 2026</span></div>
+                                        <div class="res-row"><span class="lbl">Jumlah Tagihan</span><span class="val">Rp 145.000</span></div>
+                                        <div class="res-row"><span class="lbl">Biaya Admin</span><span class="val">Rp 2.500</span></div>
+                                        <hr class="summary-divider">
+                                        <div class="res-row total"><span class="lbl">Total Pembayaran</span><span class="val">Rp 147.500</span></div>
+                                    </div>
+                                    <div class="action-buttons-flex">
+                                        <label for="check-pdam" class="btn btn-secondary">Batal</label>
+                                        <button type="button" onclick="payBill('PDAM Air', 145000, 2500, 'bill-pdam-id')" class="btn btn-primary">Konfirmasi &amp; Bayar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BPJS Form Panel -->
+                            <div class="payment-form-panel form-bpjs">
+                                <input type="checkbox" id="check-bpjs" class="bill-result-checkbox">
+
+                                <div class="form-group">
+                                    <label for="bill-bpjs-id">Nomor Virtual Account BPJS Kesehatan</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="bill-bpjs-id" placeholder="Contoh ID: 8888019283720" required>
+                                    </div>
+                                </div>
+
+                                <label for="check-bpjs" class="btn btn-primary inquiry-trigger-btn">Periksa Tagihan</label>
+                                
+                                <div class="bill-result-card">
+                                    <div class="result-header">
+                                        <span class="badge">Detail Tagihan</span>
+                                        <h4>BPJS Kesehatan Keluarga</h4>
+                                    </div>
+                                    <div class="result-details">
+                                        <div class="res-row"><span class="lbl">VA Number</span><span class="val">8888019283720</span></div>
+                                        <div class="res-row"><span class="lbl">Nama Kepala Keluarga</span><span class="val">ANISSA RAHMAWATI</span></div>
+                                        <div class="res-row"><span class="lbl">Periode Tagihan</span><span class="val">Juni 2026</span></div>
+                                        <div class="res-row"><span class="lbl">Jumlah Tagihan</span><span class="val">Rp 150.000</span></div>
+                                        <div class="res-row"><span class="lbl">Biaya Admin</span><span class="val">Rp 2.500</span></div>
+                                        <hr class="summary-divider">
+                                        <div class="res-row total"><span class="lbl">Total Pembayaran</span><span class="val">Rp 152.500</span></div>
+                                    </div>
+                                    <div class="action-buttons-flex">
+                                        <label for="check-bpjs" class="btn btn-secondary">Batal</label>
+                                        <button type="button" onclick="payBill('BPJS Kesehatan', 150000, 2500, 'bill-bpjs-id')" class="btn btn-primary">Konfirmasi &amp; Bayar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Internet Form Panel -->
+                            <div class="payment-form-panel form-internet">
+                                <input type="checkbox" id="check-internet" class="bill-result-checkbox">
+
+                                <div class="form-group">
+                                    <label for="bill-internet-id">Nomor Pelanggan Internet / Cable TV</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="bill-internet-id" placeholder="Contoh ID: 1228392019" required>
+                                    </div>
+                                </div>
+
+                                <label for="check-internet" class="btn btn-primary inquiry-trigger-btn">Periksa Tagihan</label>
+                                
+                                <div class="bill-result-card">
+                                    <div class="result-header">
+                                        <span class="badge">Detail Tagihan</span>
+                                        <h4>Internet & TV Cable</h4>
+                                    </div>
+                                    <div class="result-details">
+                                        <div class="res-row"><span class="lbl">ID Pelanggan</span><span class="val">1228392019</span></div>
+                                        <div class="res-row"><span class="lbl">Nama Pelanggan</span><span class="val">ANISSA RAHMAWATI</span></div>
+                                        <div class="res-row"><span class="lbl">Periode Tagihan</span><span class="val">Juni 2026</span></div>
+                                        <div class="res-row"><span class="lbl">Jumlah Tagihan</span><span class="val">Rp 425.000</span></div>
+                                        <div class="res-row"><span class="lbl">Biaya Admin</span><span class="val">Rp 5.000</span></div>
+                                        <hr class="summary-divider">
+                                        <div class="res-row total"><span class="lbl">Total Pembayaran</span><span class="val">Rp 430.000</span></div>
+                                    </div>
+                                    <div class="action-buttons-flex">
+                                        <label for="check-internet" class="btn btn-secondary">Batal</label>
+                                        <button type="button" onclick="payBill('Internet & TV', 425000, 5000, 'bill-internet-id')" class="btn btn-primary">Konfirmasi &amp; Bayar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+    </div>
+<script>
+    // Load topbar user info and check balance restriction
+    (function(){
+        const n=localStorage.getItem('liens_fullname')||'Nasabah';
+        const a=localStorage.getItem('liens_accnum')||'LIEN-2026-0001';
+        const i=n.trim().split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+        document.getElementById('user-avatar-initials').textContent=i;
+        document.getElementById('user-fullname-sub').textContent=n;
+        document.getElementById('user-account-number').textContent='Acc: '+a;
+
+        // Check if balance is less than Rp 50.000
+        let balance = localStorage.getItem('liens_balance');
+        balance = balance ? parseFloat(balance) : 0;
+        
+        if (balance < 50000) {
+            document.getElementById('pembayaran-form-card').style.display = 'none';
+            document.getElementById('pembayaran-lock-overlay').style.display = 'flex';
+        }
+    })();
+
+    // Helper: Mendapatkan tanggal terformat
+    function getFormattedDate() {
+        const now = new Date();
+        const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    }
+
+    // Fungsi Bayar Tagihan
+    function payBill(billType, amount, adminFee, inputId) {
+        const customerId = document.getElementById(inputId).value.trim();
+        if (!customerId) {
+            alert('Silakan masukkan nomor ID pelanggan terlebih dahulu.');
+            return;
+        }
+
+        const totalDebited = amount + adminFee;
+
+        let balance = localStorage.getItem('liens_balance');
+        balance = balance ? parseFloat(balance) : 0;
+
+        if (totalDebited > balance) {
+            alert(`Saldo Anda tidak mencukupi. Total tagihan + biaya admin: Rp ${new Intl.NumberFormat('id-ID').format(totalDebited)}`);
+            return;
+        }
+
+        // Potong Saldo
+        const newBalance = balance - totalDebited;
+        localStorage.setItem('liens_balance', newBalance);
+
+        // Siapkan record transaksi
+        const txJson = localStorage.getItem('liens_transactions');
+        const transactions = txJson ? JSON.parse(txJson) : [];
+        const txId = 'TXN-' + Math.floor(Date.now() / 1000) + '-' + Math.floor(Math.random() * 90 + 10);
+
+        // Record Tagihan
+        transactions.push({
+            id: txId,
+            date: getFormattedDate(),
+            category: 'Bayar Tagihan',
+            desc: `${billType} Pel. ${customerId}`,
+            amount: -amount,
+            status: 'Sukses'
+        });
+
+        // Record Admin Fee
+        transactions.push({
+            id: txId + '-F',
+            date: getFormattedDate(),
+            category: 'Biaya Admin',
+            desc: `Admin Pembayaran ${billType}`,
+            amount: -adminFee,
+            status: 'Sukses'
+        });
+
+        localStorage.setItem('liens_transactions', JSON.stringify(transactions));
+        alert(`Pembayaran ${billType} berhasil dilakukan!`);
+        window.location.href = 'mutasi.html';
+    }
+
+    function doLogout() {
+        localStorage.removeItem('liens_balance');
+        localStorage.removeItem('liens_transactions');
+        localStorage.removeItem('liens_fullname');
+        localStorage.removeItem('liens_username');
+        localStorage.removeItem('liens_accnum');
+        window.location.href = 'index.html';
+    }
+</script>
+</body>
+</html>

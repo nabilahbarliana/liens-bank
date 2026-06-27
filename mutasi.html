@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutasi Rekening - Lien's Bank</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app-container">
+        <section id="main-view" class="view-section active">
+            <div class="dashboard-layout">
+                
+                <!-- 1. SIDEBAR NAVIGATION -->
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <div class="logo-icon-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/><path d="M20 10c0-1.7-1.3-3-3-3s-3 1.3-3 3c0 1.7 1.3 3 3 3s3-1.3 3-3Z"/><path d="M12 14c0-1.7-1.3-3-3-3S6 12.3 6 14c0 1.7 1.3 3 3 3s3-1.3 3-3Z"/><path d="M3 18h18"/><path d="M12 6V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v3"/></svg>
+                        </div>
+                        <span class="brand-text">Lien's <span class="accent">Bank</span></span>
+                    </div>
+
+                    <nav class="sidebar-nav">
+                        <a href="dashboard.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="transfer.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                            <span>Transfer</span>
+                        </a>
+                        <a href="pembayaran.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="5" rx="2"/><path d="M2 10h20"/><path d="M6 14h.01"/><path d="M10 14h.01"/></svg>
+                            <span>Bayar Tagihan</span>
+                        </a>
+                        <a href="topup.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4Z"/></svg>
+                            <span>Top Up E-Wallet</span>
+                        </a>
+                        <a href="mutasi.html" class="nav-item active">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            <span>Mutasi Rekening</span>
+                        </a>
+                    </nav>
+
+                    <div class="sidebar-footer">
+                        <a href="#" onclick="doLogout()" class="btn btn-logout btn-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                            <span>Sign Out</span>
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- 2. MAIN LAYOUT CONTAINER -->
+                <main class="main-content">
+                    
+                    <!-- Top header -->
+                    <header class="topbar">
+                        <div class="welcome-msg">
+                            <h2>Mutasi Rekening</h2>
+                            <p>Lacak seluruh pemasukan dan pengeluaran Anda dengan filter tanggal dan kategori.</p>
+                        </div>
+                        <div class="user-profile">
+                            <div class="user-avatar" id="user-avatar-initials">?</div>
+                            <div class="user-info">
+                                <h4 id="user-fullname-sub">Nama Lengkap</h4>
+                                <p id="user-account-number">Acc: LIEN-2026-0001</p>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- TAB CONTENT PANELS -->
+                    <div class="tab-panels-container">
+                        
+                        <div class="mutation-container-card">
+                            <div class="form-header">
+                                <h2>Filter Pencarian Mutasi</h2>
+                                <p>Gunakan parameter berikut untuk menyaring data riwayat transaksi Anda.</p>
+                            </div>
+
+                            <!-- Filter Toolbar -->
+                            <div class="filter-toolbar">
+                                <div class="filter-search">
+                                    <div class="input-wrapper search-wrapper">
+                                        <span class="input-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                                        </span>
+                                        <input type="text" id="filter-search-input" placeholder="Cari kata kunci (contoh: PLN, Transfer, GoPay)">
+                                    </div>
+                                </div>
+
+                                <div class="filter-options">
+                                    <div class="input-wrapper select-wrapper flex-1">
+                                        <select id="filter-category-select">
+                                            <option value="all">Semua Kategori</option>
+                                            <option value="income">Pemasukan (Credit)</option>
+                                            <option value="expense">Pengeluaran (Debit)</option>
+                                            <option value="transfer">Transfer Dana</option>
+                                            <option value="bill">Pembayaran Tagihan</option>
+                                            <option value="topup">Top Up E-Wallet</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="date-range-picker">
+                                        <input type="date" id="filter-date-start" value="2026-06-01">
+                                        <span class="date-separator">s/d</span>
+                                        <input type="date" id="filter-date-end" value="2026-06-25">
+                                    </div>
+
+                                    <a href="mutasi.html" class="btn btn-secondary flex-shrink">
+                                        <span>Reset</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Mutation Results table -->
+                            <div class="mutation-results-wrapper">
+                                <div class="mutation-results-header">
+                                    <span id="mutasi-count">Belum ada data transaksi</span>
+                                    <div class="export-actions">
+                                        <button class="btn btn-outline btn-sm" onclick="window.print()">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                            Cetak / PDF
+                                        </button>
+                                        <button class="btn btn-primary btn-sm" onclick="downloadCSV()">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                                            Unduh CSV
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Tanggal & Waktu</th>
+                                                <th>ID Transaksi</th>
+                                                <th>Tipe / Kategori</th>
+                                                <th>Deskripsi / Penerima</th>
+                                                <th class="text-right">Jumlah (IDR)</th>
+                                                <th class="text-center">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="mutasi-tbody">
+                                            <tr class="empty-row">
+                                                <td colspan="6">
+                                                    <div class="empty-state-table">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                                                        <p>Riwayat transaksi masih kosong.</p>
+                                                        <span>Mulai bertransaksi dan aktivitas Anda akan muncul di sini.</span>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+    </div>
+<script>
+    let allTransactions = [];
+
+    // Load topbar user info and dynamic transaction records
+    (function(){
+        const n=localStorage.getItem('liens_fullname')||'Nasabah';
+        const a=localStorage.getItem('liens_accnum')||'LIEN-2026-0001';
+        const i=n.trim().split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+        document.getElementById('user-avatar-initials').textContent=i;
+        document.getElementById('user-fullname-sub').textContent=n;
+        document.getElementById('user-account-number').textContent='Acc: '+a;
+
+        // Load transactions
+        const txJson = localStorage.getItem('liens_transactions');
+        allTransactions = txJson ? JSON.parse(txJson) : [];
+        
+        renderTransactions(allTransactions);
+
+        // Bind filter event listeners
+        document.getElementById('filter-search-input').addEventListener('input', applyFilters);
+        document.getElementById('filter-category-select').addEventListener('change', applyFilters);
+    })();
+
+    // Function to render transactions array into the table
+    function renderTransactions(txs) {
+        const tbody = document.getElementById('mutasi-tbody');
+        const countSpan = document.getElementById('mutasi-count');
+        
+        if (!tbody) return;
+
+        if (txs.length === 0) {
+            tbody.innerHTML = `
+                <tr class="empty-row">
+                    <td colspan="6">
+                        <div class="empty-state-table">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            <p>Tidak ada transaksi yang cocok.</p>
+                            <span>Silakan coba sesuaikan filter pencarian Anda.</span>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            countSpan.textContent = 'Belum ada data transaksi';
+            return;
+        }
+
+        countSpan.textContent = `Menampilkan ${txs.length} data transaksi`;
+        tbody.innerHTML = '';
+
+        // Tampilkan transaksi dari yang terbaru (reverse order)
+        [...txs].reverse().forEach(tx => {
+            const tr = document.createElement('tr');
+            
+            // Format nominal
+            const isNegative = tx.amount < 0;
+            const amountFormatted = (isNegative ? '- ' : '+ ') + new Intl.NumberFormat('id-ID').format(Math.abs(tx.amount));
+            const amountClass = isNegative ? '' : 'green-text';
+
+            tr.innerHTML = `
+                <td>${tx.date}</td>
+                <td><code>${tx.id}</code></td>
+                <td><span style="font-weight: 500;">${tx.category}</span></td>
+                <td>${tx.desc}</td>
+                <td class="text-right ${amountClass}" style="font-family: var(--font-heading); font-weight: 600;">
+                    ${amountFormatted}
+                </td>
+                <td class="text-center"><span class="status-badge success">${tx.status}</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // Apply filtering options from search and category fields
+    function applyFilters() {
+        const query = document.getElementById('filter-search-input').value.toLowerCase().trim();
+        const categoryVal = document.getElementById('filter-category-select').value;
+
+        const filtered = allTransactions.filter(tx => {
+            // Filter Kategori
+            let matchCategory = true;
+            if (categoryVal !== 'all') {
+                if (categoryVal === 'income' && tx.amount < 0) matchCategory = false;
+                if (categoryVal === 'expense' && tx.amount >= 0) matchCategory = false;
+                if (categoryVal === 'transfer' && !tx.category.toLowerCase().includes('transfer')) matchCategory = false;
+                if (categoryVal === 'bill' && (!tx.category.toLowerCase().includes('tagihan') && !tx.category.toLowerCase().includes('bayar') && !tx.category.toLowerCase().includes('biaya admin'))) matchCategory = false;
+                if (categoryVal === 'topup' && !tx.category.toLowerCase().includes('top up')) matchCategory = false;
+            }
+
+            // Filter Search Text
+            let matchSearch = true;
+            if (query) {
+                const textPool = `${tx.desc} ${tx.category} ${tx.id}`.toLowerCase();
+                matchSearch = textPool.includes(query);
+            }
+
+            return matchCategory && matchSearch;
+        });
+
+        renderTransactions(filtered);
+    }
+
+    // Function to download currently visible transactions as CSV
+    function downloadCSV() {
+        // Dapatkan transaksi yang sedang difilter
+        const query = document.getElementById('filter-search-input').value.toLowerCase().trim();
+        const categoryVal = document.getElementById('filter-category-select').value;
+
+        const filtered = allTransactions.filter(tx => {
+            let matchCategory = true;
+            if (categoryVal !== 'all') {
+                if (categoryVal === 'income' && tx.amount < 0) matchCategory = false;
+                if (categoryVal === 'expense' && tx.amount >= 0) matchCategory = false;
+                if (categoryVal === 'transfer' && !tx.category.toLowerCase().includes('transfer')) matchCategory = false;
+                if (categoryVal === 'bill' && (!tx.category.toLowerCase().includes('tagihan') && !tx.category.toLowerCase().includes('bayar') && !tx.category.toLowerCase().includes('biaya admin'))) matchCategory = false;
+                if (categoryVal === 'topup' && !tx.category.toLowerCase().includes('top up')) matchCategory = false;
+            }
+
+            let matchSearch = true;
+            if (query) {
+                const textPool = `${tx.desc} ${tx.category} ${tx.id}`.toLowerCase();
+                matchSearch = textPool.includes(query);
+            }
+
+            return matchCategory && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+            alert('Tidak ada transaksi untuk diunduh.');
+            return;
+        }
+
+        // Susun baris CSV
+        let csvContent = "data:text/csv;charset=utf-8,";
+        csvContent += "Tanggal & Waktu,ID Transaksi,Kategori,Deskripsi,Jumlah (IDR),Status\n";
+
+        filtered.reverse().forEach(tx => {
+            const formattedAmount = tx.amount < 0 ? `-${Math.abs(tx.amount)}` : `${tx.amount}`;
+            // Bungkus deskripsi dalam tanda kutip untuk mencegah pemecahan kolom bila ada koma
+            const row = `"${tx.date}","${tx.id}","${tx.category}","${tx.desc.replace(/"/g, '""')}","${formattedAmount}","${tx.status}"`;
+            csvContent += row + "\n";
+        });
+
+        // Buat tautan unduhan dinamis
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `mutasi_rekening_${Date.now()}.csv`);
+        document.body.appendChild(link); // Required for FF
+
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function doLogout() {
+        localStorage.removeItem('liens_balance');
+        localStorage.removeItem('liens_transactions');
+        localStorage.removeItem('liens_fullname');
+        localStorage.removeItem('liens_username');
+        localStorage.removeItem('liens_accnum');
+        window.location.href = 'index.html';
+    }
+</script>
+</body>
+</html>

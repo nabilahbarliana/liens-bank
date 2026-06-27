@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - Lien's Bank</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dark-theme">
+
+    <!-- MAIN APP VIEW -->
+    <div id="app-container">
+        <section id="main-view" class="view-section active">
+            <div class="dashboard-layout">
+
+                <!-- 1. SIDEBAR NAVIGATION -->
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <div class="logo-icon-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M3 22V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14" />
+                                <path d="M20 10c0-1.7-1.3-3-3-3s-3 1.3-3 3c0 1.7 1.3 3 3 3s3-1.3 3-3Z" />
+                                <path d="M12 14c0-1.7-1.3-3-3-3S6 12.3 6 14c0 1.7 1.3 3 3 3s3-1.3 3-3Z" />
+                                <path d="M3 18h18" />
+                                <path d="M12 6V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v3" />
+                            </svg>
+                        </div>
+                        <span class="brand-text">Lien's <span class="accent">Bank</span></span>
+                    </div>
+
+                    <nav class="sidebar-nav">
+                        <a href="dashboard.html" class="nav-item active">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect width="7" height="9" x="3" y="3" rx="1" />
+                                <rect width="7" height="5" x="14" y="3" rx="1" />
+                                <rect width="7" height="9" x="14" y="12" rx="1" />
+                                <rect width="7" height="5" x="3" y="16" rx="1" />
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="transfer.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="m22 2-7 20-4-9-9-4Z" />
+                                <path d="M22 2 11 13" />
+                            </svg>
+                            <span>Transfer</span>
+                        </a>
+                        <a href="pembayaran.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect width="20" height="12" x="2" y="5" rx="2" />
+                                <path d="M2 10h20" />
+                                <path d="M6 14h.01" />
+                                <path d="M10 14h.01" />
+                            </svg>
+                            <span>Bayar Tagihan</span>
+                        </a>
+                        <a href="topup.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4" />
+                                <path d="M4 6v12c0 1.1.9 2 2 2h14v-4" />
+                                <path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4Z" />
+                            </svg>
+                            <span>Top Up E-Wallet</span>
+                        </a>
+                        <a href="mutasi.html" class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M12 2v20" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                            <span>Mutasi Rekening</span>
+                        </a>
+                    </nav>
+
+                    <div class="sidebar-footer">
+                        <a href="#" onclick="doLogout()" class="btn btn-logout btn-block">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" x2="9" y1="12" y2="12" />
+                            </svg>
+                            <span>Sign Out</span>
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- 2. MAIN LAYOUT CONTAINER -->
+                <main class="main-content">
+
+                    <!-- Top header -->
+                    <header class="topbar">
+                        <div class="welcome-msg">
+                            <h2>Hello, <span id="user-display-name">Nasabah</span></h2>
+                            <p id="live-clock">Memuat waktu...</p>
+                        </div>
+                        <div class="user-profile">
+                            <div class="user-avatar" id="user-avatar-initials">?</div>
+                            <div class="user-info">
+                                <h4 id="user-fullname-sub">Nama Lengkap</h4>
+                                <p id="user-account-number">Acc: LIEN-2026-0001</p>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Warning Banner if balance is less than Rp 50.000 -->
+                    <div id="balance-warning-banner" class="warning-banner" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                        <span>Fitur Transaksi Dinonaktifkan: Silakan melakukan <strong>Top Up Saldo Rekening Utama</strong> minimal <strong>Rp 50.000</strong> terlebih dahulu untuk mengaktifkan seluruh fitur perbankan.</span>
+                    </div>
+
+                    <!-- TAB CONTENT PANELS -->
+                    <div class="tab-panels-container">
+
+                        <!-- TAB 1: DASHBOARD -->
+                        <div id="panel-dashboard" class="tab-panel active">
+                            <!-- Hero Finance Grid -->
+                            <div class="dashboard-grid">
+
+                                <!-- Balance Card -->
+                                <div class="financial-card balance-card">
+                                    <input type="checkbox" id="balance-toggle" class="balance-toggle-checkbox">
+
+                                    <div class="card-header-flex">
+                                        <span class="card-subtitle">Saldo Rekening Utama</span>
+                                        <label for="balance-toggle" class="balance-label-btn" title="Show/Hide Balance">
+                                            <svg class="eye-open-svg" xmlns="http://www.w3.org/2000/svg" width="20"
+                                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path
+                                                    d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z" />
+                                                <circle cx="12" cy="12" r="3" />
+                                            </svg>
+                                            <svg class="eye-closed-svg" xmlns="http://www.w3.org/2000/svg" width="20"
+                                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                                                <path
+                                                    d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                                                <path
+                                                    d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                                                <line x1="2" x2="22" y1="2" y2="22" />
+                                            </svg>
+                                        </label>
+                                    </div>
+                                    <div class="balance-display-wrapper">
+                                        <div class="balance-display">
+                                            <span class="currency">Rp</span>
+                                            <span class="amount balance-val">0</span>
+                                            <span class="amount-hidden balance-hidden-dots">••••••••</span>
+                                        </div>
+                                        <button type="button" onclick="openTopUpModal()" class="btn btn-primary btn-sm btn-topup-main">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                                            <span>Top Up</span>
+                                        </button>
+                                    </div>
+                                    <div class="balance-footer">
+                                        <div class="income-outcome">
+                                            <span class="io-item green">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="m19 14-7 7-7-7" />
+                                                    <path d="M12 21V3" />
+                                                </svg>
+                                                Masuk: <strong id="total-income">Rp 0</strong>
+                                            </span>
+                                            <span class="io-item red">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="m5 10 7-7 7 7" />
+                                                    <path d="M12 3v18" />
+                                                </svg>
+                                                Keluar: <strong id="total-expense">Rp 0</strong>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Visa Debit Virtual Card -->
+                                <div class="financial-card credit-card-container">
+                                    <div class="virtual-card">
+                                        <div class="card-glow"></div>
+                                        <div class="vcard-front">
+                                            <div class="vcard-header">
+                                                <span class="bank-name">Lien's Bank</span>
+                                                <span class="card-network">Visa Debit</span>
+                                            </div>
+                                            <div class="chip-container">
+                                                <div class="sim-chip"></div>
+                                                <div class="contactless-icon">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M5 10A7 7 0 0 1 19 10" />
+                                                        <path d="M8 13.5a4 4 0 0 1 8 0" />
+                                                        <circle cx="12" cy="17" r="1" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                            <div class="card-number">4000 5000 2026 0002</div>
+                                            <div class="card-details">
+                                                <div class="card-holder">
+                                                    <span class="label">CARD HOLDER</span>
+                                                    <span class="val" id="card-holder-name">LIEN'S NASABAH</span>
+                                                </div>
+                                                <div class="card-expiry">
+                                                    <span class="label">EXPIRES</span>
+                                                    <span class="val">08/31</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Spending Analysis & Quick Shortcuts -->
+                            <div class="dashboard-secondary-grid">
+
+                                <!-- Recent Transactions list -->
+                                <div class="table-container recent-transactions-card">
+                                    <div class="container-header">
+                                        <h3>Aktivitas Terakhir</h3>
+                                        <a href="mutasi.html" class="btn-text">Lihat Semua</a>
+                                    </div>
+                                    <div class="transaction-list-simple" id="recent-tx-list">
+                                        <!-- Empty state -->
+                                        <div class="empty-state-tx">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                            <p>Belum ada transaksi</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mini Spending Analytics Chart -->
+                                <div class="analytics-card">
+                                    <div class="container-header">
+                                        <h3>Ikhtisar Mingguan</h3>
+                                    </div>
+                                    <div class="spending-bars">
+                                        <div class="bar-group">
+                                            <div class="bar-container">
+                                                <div class="bar" style="height: 60%;"></div>
+                                            </div>
+                                            <span class="bar-label">Sen</span>
+                                        </div>
+                                        <div class="bar-group">
+                                            <div class="bar-container">
+                                                <div class="bar" style="height: 80%;"></div>
+                                            </div>
+                                            <span class="bar-label">Sel</span>
+                                        </div>
+                                        <div class="bar-group">
+                                            <div class="bar-container">
+                                                <div class="bar" style="height: 35%;"></div>
+                                            </div>
+                                            <span class="bar-label">Rab</span>
+                                        </div>
+                                        <div class="bar-group">
+                                            <div class="bar-container">
+                                                <div class="bar active" style="height: 95%;"></div>
+                                            </div>
+                                            <span class="bar-label">Kam</span>
+                                        </div>
+                                        <div class="bar-group">
+                                            <div class="bar-container">
+                                                <div class="bar" style="height: 50%;"></div>
+                                            </div>
+                                            <span class="bar-label">Jum</span>
+                                        </div>
+                                        <div class="bar-group">
+                                            <div class="bar-container">
+                                                <div class="bar" style="height: 25%;"></div>
+                                            </div>
+                                            <span class="bar-label">Sab</span>
+                                        </div>
+                                        <div class="bar-group">
+                                            <div class="bar-container">
+                                                <div class="bar" style="height: 45%;"></div>
+                                            </div>
+                                            <span class="bar-label">Min</span>
+                                        </div>
+                                    </div>
+                                    <div class="weekly-totals">
+                                        <div>
+                                            <span>Rata-rata Pengeluaran</span>
+                                            <h4>Rp 0 / hari</h4>
+                                        </div>
+                                        <div>
+                                            <span>Kategori Terbanyak</span>
+                                            <h4 class="category-highlight">—</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </main>
+            </div>
+        </section>
+    </div>
+        <!-- ================= TOP UP MODAL ================= -->
+        <div id="topup-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Top Up Saldo Rekening Utama</h3>
+                    <button type="button" onclick="closeTopUpModal()" class="btn-close-modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-intro">Silakan tentukan nominal setoran untuk saldo rekening utama Anda. Minimal top up adalah <strong>Rp 50.000</strong>.</p>
+                    
+                    <div class="form-group">
+                        <label for="topup-main-amount">Nominal Top Up</label>
+                        <div class="input-wrapper prefix-wrapper">
+                            <span class="input-prefix">Rp</span>
+                            <input type="number" id="topup-main-amount" min="50000" placeholder="Minimal Rp 50.000" required>
+                        </div>
+                    </div>
+
+                    <div class="quick-amounts-grid select-topup-grid">
+                        <button type="button" onclick="selectTopUpAmount(50000)" class="quick-amt-btn">Rp 50.000</button>
+                        <button type="button" onclick="selectTopUpAmount(100000)" class="quick-amt-btn">Rp 100.000</button>
+                        <button type="button" onclick="selectTopUpAmount(250000)" class="quick-amt-btn">Rp 250.000</button>
+                        <button type="button" onclick="selectTopUpAmount(500000)" class="quick-amt-btn">Rp 500.000</button>
+                        <button type="button" onclick="selectTopUpAmount(1000000)" class="quick-amt-btn">Rp 1.000.000</button>
+                        <button type="button" onclick="selectTopUpAmount(2000000)" class="quick-amt-btn">Rp 2.000.000</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="closeTopUpModal()" class="btn btn-secondary">Batal</button>
+                    <button type="button" onclick="submitTopUp()" class="btn btn-primary">Konfirmasi Top Up</button>
+                </div>
+            </div>
+        </div>
+
+
+<script>
+    // Global variable
+    let userBalance = 0;
+
+    // Helper: format rupiah
+    const formatRupiah = (val) => {
+        return new Intl.NumberFormat('id-ID').format(val);
+    };
+
+    // Helper: tanggal terformat
+    function getFormattedDate() {
+        const now = new Date();
+        const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    }
+
+    // Modal Action
+    function openTopUpModal() {
+        document.getElementById('topup-modal').style.display = 'flex';
+        document.getElementById('topup-main-amount').value = '';
+    }
+    
+    function closeTopUpModal() {
+        document.getElementById('topup-modal').style.display = 'none';
+    }
+
+    function selectTopUpAmount(amt) {
+        document.getElementById('topup-main-amount').value = amt;
+    }
+
+    function submitTopUp() {
+        const amountInput = document.getElementById('topup-main-amount');
+        const amount = parseFloat(amountInput.value);
+
+        if (isNaN(amount) || amount < 50000) {
+            alert('Minimal top up saldo utama adalah Rp 50.000.');
+            return;
+        }
+
+        // Tambah Saldo
+        userBalance += amount;
+        localStorage.setItem('liens_balance', userBalance);
+
+        // Record Transaksi Setor/Top Up
+        const txJson = localStorage.getItem('liens_transactions');
+        const transactions = txJson ? JSON.parse(txJson) : [];
+        const txId = 'TXN-' + Math.floor(Date.now() / 1000) + '-' + Math.floor(Math.random() * 90 + 10);
+
+        transactions.push({
+            id: txId,
+            date: getFormattedDate(),
+            category: 'Setoran Tunai',
+            desc: 'Top Up Saldo Rekening Utama',
+            amount: amount,
+            status: 'Sukses'
+        });
+
+        localStorage.setItem('liens_transactions', JSON.stringify(transactions));
+        alert(`Berhasil melakukan top up saldo utama senilai Rp ${formatRupiah(amount)}!`);
+        closeTopUpModal();
+        
+        // Reload data display
+        initDashboard();
+    }
+
+    // Main Init
+    function initDashboard() {
+        const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+        const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+        function tick() {
+            const now = new Date();
+            const el = document.getElementById('live-clock');
+            if (el) el.textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} | ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+        }
+        tick();
+        setInterval(tick, 1000);
+
+        const fullName = localStorage.getItem('liens_fullname') || 'Nasabah';
+        const accNum   = localStorage.getItem('liens_accnum')  || 'LIEN-2026-0001';
+        const initials = fullName.trim().split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
+        document.getElementById('user-display-name').textContent    = fullName;
+        document.getElementById('user-fullname-sub').textContent     = fullName;
+        document.getElementById('user-avatar-initials').textContent  = initials;
+        document.getElementById('user-account-number').textContent   = 'Acc: ' + accNum;
+
+        // Update nama di virtual card
+        const cardHolderEl = document.getElementById('card-holder-name');
+        if (cardHolderEl) {
+            cardHolderEl.textContent = fullName.toUpperCase();
+        }
+
+        // Load Saldo
+        let balance = localStorage.getItem('liens_balance');
+        if (balance === null) {
+            balance = 0; // Saldo awal kosong (0)
+            localStorage.setItem('liens_balance', balance);
+        } else {
+            balance = parseFloat(balance);
+        }
+        userBalance = balance;
+
+        const balanceEl = document.querySelector('.balance-val');
+        if (balanceEl) {
+            balanceEl.textContent = formatRupiah(userBalance);
+        }
+
+        // Cek aktivasi fitur (warning banner jika saldo < Rp 50.000)
+        const warningBanner = document.getElementById('balance-warning-banner');
+        if (warningBanner) {
+            if (userBalance < 50000) {
+                warningBanner.style.display = 'flex';
+            } else {
+                warningBanner.style.display = 'none';
+            }
+        }
+
+        // Load & hitung stats transaksi
+        const txJson = localStorage.getItem('liens_transactions');
+        const transactions = txJson ? JSON.parse(txJson) : [];
+        
+        let totalIncome = 0;
+        let totalExpense = 0;
+
+        transactions.forEach(tx => {
+            if (tx.amount > 0) {
+                totalIncome += tx.amount;
+            } else {
+                totalExpense += Math.abs(tx.amount);
+            }
+        });
+
+        document.getElementById('total-income').textContent = 'Rp ' + formatRupiah(totalIncome);
+        document.getElementById('total-expense').textContent = 'Rp ' + formatRupiah(totalExpense);
+
+        // Render Transaksi Terakhir
+        const recentTxContainer = document.getElementById('recent-tx-list');
+        if (recentTxContainer) {
+            if (transactions.length > 0) {
+                recentTxContainer.innerHTML = ''; // Bersihkan empty state
+                const recentTxs = [...transactions].reverse().slice(0, 3);
+                
+                recentTxs.forEach(tx => {
+                    const item = document.createElement('div');
+                    item.className = 'transaction-item';
+
+                    let iconSvg = '';
+                    let iconClass = tx.amount < 0 ? 'expense' : 'income';
+
+                    if (tx.category.includes('Top Up')) {
+                        iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4" /><path d="M4 6v12c0 1.1.9 2 2 2h14v-4" /><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4Z" /></svg>`;
+                    } else if (tx.category.includes('Tagihan') || tx.category.includes('Bayar')) {
+                        iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="5" rx="2" /><path d="M2 10h20" /><path d="M6 14h.01" /><path d="M10 14h.01" /></svg>`;
+                    } else if (tx.amount > 0) {
+                        iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`;
+                    } else {
+                        iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`;
+                        iconClass = 'transfer';
+                    }
+
+                    const amountText = tx.amount < 0 ? `- Rp ${formatRupiah(Math.abs(tx.amount))}` : `+ Rp ${formatRupiah(tx.amount)}`;
+                    const amountClass = tx.amount < 0 ? 'expense' : 'income';
+
+                    item.innerHTML = `
+                        <div class="t-icon-desc">
+                            <div class="t-icon ${iconClass}">
+                                ${iconSvg}
+                            </div>
+                            <div class="t-desc">
+                                <h4>${tx.desc}</h4>
+                                <p>${tx.date}</p>
+                            </div>
+                        </div>
+                        <div class="t-amount ${amountClass}">${amountText}</div>
+                    `;
+                    recentTxContainer.appendChild(item);
+                });
+            } else {
+                recentTxContainer.innerHTML = `
+                    <div class="empty-state-tx">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <p>Belum ada transaksi</p>
+                    </div>
+                `;
+            }
+        }
+    }
+
+    // Execute on load
+    initDashboard();
+
+    // Logout: bersihkan semua data sesi dan kembali ke halaman utama
+    function doLogout() {
+        localStorage.removeItem('liens_balance');
+        localStorage.removeItem('liens_transactions');
+        localStorage.removeItem('liens_fullname');
+        localStorage.removeItem('liens_username');
+        localStorage.removeItem('liens_accnum');
+        window.location.href = 'index.html';
+    }
+</script>
+</body>
+
+</html>
